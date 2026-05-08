@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Siya 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    padding:40px 15px;
+
+    background: linear-gradient(
+        -45deg,
+        #1a0311,
+        #3d0a24,
+        #7a163f,
+        #c2185b
+    );
+
+    background-size:400% 400%;
+
+    animation:gradientBG 12s ease infinite;
+
+    position:relative;
+}
+
+/* ANIMATED BACKGROUND */
+
+@keyframes gradientBG{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* GLOWING BLOBS */
+
+body::before,
+body::after{
+
+    content:'';
+
+    position:fixed;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    opacity:0.25;
+
+    z-index:0;
+}
+
+body::before{
+
+    background:#ff4d88;
+
+    top:-120px;
+    left:-100px;
+
+    animation:blob1 12s infinite alternate ease-in-out;
+}
+
+body::after{
+
+    background:#ff99bb;
+
+    bottom:-100px;
+    right:-80px;
+
+    animation:blob2 15s infinite alternate ease-in-out;
+}
+
+@keyframes blob1{
+
+    from{
+        transform:translate(0,0) scale(1);
+    }
+
+    to{
+        transform:translate(60px,40px) scale(1.2);
+    }
+}
+
+@keyframes blob2{
+
+    from{
+        transform:translate(0,0) scale(1);
+    }
+
+    to{
+        transform:translate(-50px,-40px) scale(1.15);
+    }
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-50px;
+
+    color:rgba(255,255,255,0.15);
+
+    animation:floatHeart 10s linear infinite;
+
+    z-index:1;
+}
+
+@keyframes floatHeart{
+
+    from{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* MAIN CARD */
+
+.journal{
+
+    width:90%;
+
+    max-width:700px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.35);
+
+    position:relative;
+
+    z-index:10;
+
+    animation:fadeIn 1.2s ease;
+}
+
+/* TITLES */
+
+h1{
+
+    text-align:center;
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:4rem;
+
+    color:#ffd6e7;
+
+    margin-bottom:20px;
+
+    text-shadow:
+        0 0 10px rgba(255,182,193,0.5),
+        0 0 25px rgba(255,105,180,0.4);
+}
+
+h2{
+
+    font-family:'Dancing Script',cursive;
+
+    color:#ffd6e7;
+}
+
+/* INTRO */
+
+.intro{
+
+    text-align:center;
+
+    line-height:1.9;
+
+    color:#ffe3ef;
+
+    margin-bottom:40px;
+}
+
+/* ENTRIES */
+
+.entry{
+
+    margin:40px 0;
+}
+
+.entry h2{
+
+    font-size:2.3rem;
+
+    margin-bottom:12px;
+}
+
+.entry img{
+
+    width:100%;
+
+    border-radius:22px;
+
+    margin-top:10px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+    transition:0.4s ease;
+}
+
+.entry img:hover{
+
+    transform:scale(1.03);
+}
+
+.entry p{
+
+    color:#ffe3ef;
+
+    margin-top:18px;
+
+    line-height:1.9;
+}
+
+/* FINAL */
+
+.final{
+
+    text-align:center;
+
+    margin-top:60px;
+}
+
+.final h2{
+
+    font-size:3rem;
+
+    margin-bottom:20px;
+}
+
+.questionText{
+
+    margin-bottom:30px;
+
+    color:#ffe3ef;
+}
+
+/* BUTTONS */
+
+.buttons{
+
+    position:relative;
+
+    height:120px;
+}
+
+button{
+
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    transition:0.3s ease;
+
+    font-size:1rem;
+
+    font-weight:500;
+}
+
+#yesBtn{
+
+    background:linear-gradient(135deg,#ff4d88,#ff80ab);
+
+    color:white;
+
+    box-shadow:0 5px 20px rgba(255,77,136,0.4);
+}
+
+#yesBtn:hover{
+
+    transform:scale(1.08);
+}
+
+#noBtn{
+
+    background:rgba(0,0,0,0.45);
+
+    color:white;
+
+    position:absolute;
+
+    margin-left:20px;
+}
+
+#message{
+
+    margin-top:18px;
+
+    color:#ffd6e7;
+
+    min-height:25px;
+}
+
+/* JOURNAL PAGE */
+
+#journalPage{
+
+    display:none;
+
+    width:100%;
+
+    animation:fadeIn 1s ease;
+}
+
+.paper{
+
+    max-width:850px;
+
+    margin:auto;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    border-radius:30px;
+
+    padding:50px;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.35);
+
+    color:#ffe3ef;
+
+    line-height:2;
+}
+
+.paper h2{
+
+    text-align:center;
+
+    margin-bottom:35px;
+}
+
+/* BACK BUTTON */
+
+#backBtn{
+
+    background:rgba(255,255,255,0.12);
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    margin-bottom:30px;
+}
+
+#backBtn:hover{
+
+    background:#ff4d88;
+
+    transform:translateX(-5px);
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+
+<div class="heart" style="left:5%;font-size:25px;">♡</div>
+<div class="heart" style="left:15%;font-size:35px;animation-delay:2s;">♡</div>
+<div class="heart" style="left:30%;font-size:20px;animation-delay:4s;">♡</div>
+<div class="heart" style="left:50%;font-size:40px;animation-delay:1s;">♡</div>
+<div class="heart" style="left:70%;font-size:28px;animation-delay:3s;">♡</div>
+<div class="heart" style="left:90%;font-size:45px;animation-delay:5s;">♡</div>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN PAGE -->
+
+<div class="journal">
+
+    <h1>For Siya 💌</h1>
+
+    <p class="intro">
+        These past 3 months with you have genuinely been some of the happiest moments of my life.
+        From random conversations to late night talks and tiny little moments — everything feels softer with you 🌷
+    </p>
+
+    <section class="entry">
+
+        <h2>Month 1 🌷</h2>
+
+        <img src="images/pic1.jpg">
+
+        <p>
+            The beginning of something I never expected to become this special.
+            Somehow your presence started feeling like comfort.
+        </p>
+
+    </section>
+
+    <section class="entry">
+
+        <h2>Month 2 💫</h2>
+
+        <img src="images/pic2.jpg">
+
+        <p>
+            Every conversation became my favorite part of the day.
+            You slowly became someone I couldn’t imagine my routine without.
+        </p>
+
+    </section>
+
+    <section class="entry">
+
+        <h2>Month 3 ❤️</h2>
+
+        <img src="images/pic3.jpg">
+
+        <p>
+            And now here we are…
+            3 beautiful months later and I still get excited talking to you like it’s day one.
+        </p>
+
+    </section>
+
+    <!-- FINAL -->
+
+    <div class="final">
+
+        <h2>So… one important question 💭</h2>
+
+        <p class="questionText">
+            Will you be mine forever? 💖
+        </p>
+
+        <div class="buttons">
+
+            <button id="yesBtn">Yes 💕</button>
+            <button id="noBtn">No 😭</button>
+
+        </div>
+
+        <p id="message"></p>
+
+    </div>
+
+</div>
+
+<!-- JOURNAL PAGE -->
+
+<div id="journalPage">
+
+    <div class="paper">
+
+        <button id="backBtn">← Back</button>
+
+        <h1>For Siya ❤️</h1>
+
+        <h2>Three Months of Us</h2>
+
+        <p>
+
+        Dear Siya,
+        <br><br>
+
+        I don’t even know where to start because no amount of words can fully explain what I feel when I think about everything between us these past three months.
+
+        <br><br>
+
+        Three months may sound small to the world, but for me, they hold countless emotions, memories, late-night talks, smiles, misunderstandings, comfort, care, and most importantly… you.
+
+        <br><br>
+
+        And today, more than anything else, I just want to say I’m sorry.
+
+        <br><br>
+
+        Because I know there were moments when I hurt you.
+        Moments where my actions, my words, my silence, or my behavior made you feel pain you never deserved.
+
+        <br><br>
+
+        Yet even after all of that…
+        you still stayed.
+        You still believed in me.
+
+        <br><br>
+
+        Thank you for every effort.
+        Thank you for every moment you chose us.
+
+        <br><br>
+
+        These 3 months became beautiful because they had you in them 🌷
+
+        <br><br>
+
+        <br><br>
+
+Love you so much, Siya.
+More than you can ever imagine.
+
+<br><br>
+
+— Yours ❤️
+
+</p>
+
+<div class="journalButtons">
+
+    <button id="nextPageBtn">
+        Watch Our Memory 🎥
+    </button>
+
+</div>
+
+    </div>
+
+</div>
+<!-- VIDEO PAGE -->
+
+<div id="videoPage" style="display:none;">
+
+    <div class="videoContainer">
+
+        <button id="videoBackBtn">← Back</button>
+
+        <h1>One More Thing 🎥</h1>
+
+        <video 
+            id="memoryVideo"
+            controls
+            autoplay
+            playsinline
+        >
+
+            <source src="video.mp4" type="video/mp4">
+
+        </video>
+
+    </div>
+
+</div>
+<br><br>
+<script>
+
+/* MUSIC */
+
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", () => {
+
+    music.volume = 0.5;
+
+    music.play();
+
+}, { once:true });
+
+/* BUTTONS */
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+const journal = document.querySelector(".journal");
+const journalPage = document.getElementById("journalPage");
+const backBtn = document.getElementById("backBtn");
+
+const texts = [
+    "Are you sure? 🥺",
+    "Think again 💭",
+    "Don’t do this 😭",
+    "You’re literally my favorite person 💕",
+    "Last chance princess 🌷"
+];
+
+let i = 0;
+
+/* MOVING BUTTON */
+
+noBtn.addEventListener("mouseover", () => {
+
+    const x = Math.random() * 250 - 125;
+    const y = Math.random() * 250 - 125;
+
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+    message.innerText = texts[i];
+
+    i = (i + 1) % texts.length;
+
+});
+
+/* YES BUTTON */
+
+yesBtn.addEventListener("click", () => {
+
+    journal.style.display = "none";
+
+    journalPage.style.display = "block";
+
+    window.scrollTo(0,0);
+
+});
+
+/* BACK BUTTON */
+
+backBtn.addEventListener("click", () => {
+
+    journalPage.style.display = "none";
+
+    journal.style.display = "block";
+
+    window.scrollTo(0,0);
+
+});
+/* VIDEO PAGE */
+
+const nextPageBtn = document.getElementById("nextPageBtn");
+
+const videoPage = document.getElementById("videoPage");
+
+const memoryVideo = document.getElementById("memoryVideo");
+
+const videoBackBtn = document.getElementById("videoBackBtn");
+
+/* OPEN VIDEO */
+
+nextPageBtn.addEventListener("click", () => {
+
+    journalPage.style.display = "none";
+
+    videoPage.style.display = "flex";
+
+    music.pause();
+
+    memoryVideo.play();
+
+    window.scrollTo(0,0);
+
+});
+
+/* VIDEO BACK */
+
+videoBackBtn.addEventListener("click", () => {
+
+    videoPage.style.display = "none";
+
+    journalPage.style.display = "block";
+
+    memoryVideo.pause();
+
+    memoryVideo.currentTime = 0;
+
+    music.play();
+
+    window.scrollTo(0,0);
+
+});
+
+</script>
+
+
+</body>
+</html>
